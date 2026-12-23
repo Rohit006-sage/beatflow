@@ -1,0 +1,1 @@
+CREATE POLICY "Authenticated users can add audio to tracks without audio" ON public.tracks FOR UPDATE TO authenticated USING (audio_path IS NULL) WITH CHECK (audio_path IS NOT NULL);
